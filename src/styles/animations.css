@@ -1,0 +1,44 @@
+/* src/styles/animations.css */
+
+@import url('./animations.css');
+
+/* Animación para aparecer y deslizarse hacia arriba */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Cuando el elemento sea visible, aplicaremos esta clase con JS */
+.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animación para el texto del Hero */
+.hero-title, .hero-subtitle, .hero-button {
+  opacity: 0;
+  animation-name: fadeInUp;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+.hero-subtitle {
+  animation-delay: 0.3s;
+}
+
+.hero-button {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

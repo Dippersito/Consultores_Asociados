@@ -1,0 +1,119 @@
+/* ===============================
+   ESTILO GENERAL DE LA SECCIÓN
+   =============================== */
+.services-highlight {
+  padding: 6rem 0;
+  position: relative;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 2.8rem;
+  color: var(--color-white);
+}
+
+.section-intro {
+  text-align: center;
+  margin-bottom: 4rem;
+  font-size: 1.1rem;
+  color: var(--color-neutral-gray);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===============================
+   LA CUADRÍCULA RESPONSIVE
+   =============================== */
+.services-grid {
+  display: grid;
+  /* Crea una cuadrícula que se adapta automáticamente:
+     - 1 columna en móviles pequeños
+     - 2 columnas en tablets
+     - 3 columnas en desktops
+  */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem; /* Espacio entre las tarjetas */
+}
+
+/* ===============================
+   DISEÑO DE LA TARJETA
+   =============================== */
+.service-card {
+  background-color: rgba(23, 27, 62, 0.6); /* Fondo azul semitransparente */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left; /* Alineación a la izquierda como en la imagen */
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.service-card:hover {
+  background-color: rgba(23, 27, 62, 0.9);
+  border-color: rgba(13, 202, 242, 0.5); /* Borde cian al hacer hover */
+  transform: translateY(-10px);
+}
+
+/* ===============================
+   ELEMENTOS DENTRO DE LA TARJETA
+   =============================== */
+.service-icon {
+  font-size: 2rem;
+  color: var(--color-accent-yellow);
+  margin-bottom: 1.5rem;
+}
+
+.service-card-title {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.service-card-description {
+  color: var(--color-neutral-gray);
+  font-size: 1rem;
+  line-height: 1.6;
+  flex-grow: 1; /* Empuja el botón hacia abajo */
+  margin-bottom: 2rem;
+}
+
+.service-card-link {
+  display: inline-block;
+  align-self: flex-start; /* Alinea el botón a la izquierda */
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  
+  /* Colores del botón como pediste */
+  background-color: var(--color-accent-cyan);
+  color: var(--color-primary-dark-blue);
+}
+
+.service-card-link:hover {
+  background-color: var(--color-accent-yellow);
+  transform: scale(1.05);
+}
+
+
+/* ===============================
+   AJUSTES RESPONSIVE FINALES
+   =============================== */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2.2rem;
+  }
+  .section-intro {
+    font-size: 1rem;
+  }
+  .services-grid {
+    gap: 1.5rem;
+  }
+}

@@ -1,0 +1,240 @@
+.servicios-list-section {
+  padding: 6rem 0;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-image 0.8s ease-in-out;
+}
+
+.servicios-background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(23, 27, 62, 0.85);
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.servicios-list-section:hover .servicios-background-overlay {
+  background-color: rgba(23, 27, 62, 0.75);
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+.servicios-section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.servicios-section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 1rem;
+  font-family: var(--font-headings);
+}
+
+.servicios-section-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-neutral-gray);
+}
+
+.servicios-list-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  position: relative;
+}
+
+.servicios-text-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.service-item {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.service-item.active {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 212, 59, 0.3);
+}
+
+.service-item-content {
+  position: relative;
+  z-index: 2;
+}
+
+.service-item-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-headings);
+  transition: color 0.3s ease;
+}
+
+.service-item.active .service-item-title {
+  color: var(--color-accent-yellow);
+}
+
+.service-item-description {
+  font-size: 1.2rem;
+  color: var(--color-neutral-gray);
+  line-height: 1.7;
+}
+
+.servicios-sticky-column {
+  position: relative;
+  height: 100%;
+}
+
+.servicios-image-container {
+  position: sticky;
+  top: 120px;
+  height: 75vh;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 212, 59, 0.2);
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  transform: scale(1.1);
+}
+
+.service-image.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .servicios-list-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .servicios-sticky-column {
+    order: -1;
+  }
+  
+  .servicios-image-container {
+    position: relative;
+    top: 0;
+    height: 50vh;
+    margin-bottom: 2rem;
+  }
+  
+  .service-item {
+    min-height: auto;
+    padding: 2rem;
+  }
+  
+  .servicios-section-header {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .servicios-list-section {
+    padding: 4rem 0;
+    background-attachment: scroll;
+  }
+  
+  .servicios-list-grid {
+    gap: 0;
+  }
+  
+  .servicios-sticky-column {
+    display: none;
+  }
+  
+  .servicios-text-column {
+    gap: 0;
+  }
+  
+  .service-item {
+    min-height: auto;
+    padding: 3rem 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .service-item.active {
+    background: rgba(255, 212, 59, 0.1);
+    border-color: rgba(255, 212, 59, 0.4);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .service-item-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .service-item-description {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  .servicios-section-title {
+    font-size: 2.2rem;
+  }
+  
+  .servicios-section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .servicios-section-header {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .servicios-list-section {
+    padding: 3rem 0;
+  }
+  
+  .service-item {
+    padding: 2rem 1rem;
+  }
+  
+  .service-item-title {
+    font-size: 1.6rem;
+  }
+  
+  .service-item-description {
+    font-size: 0.95rem;
+  }
+  
+  .servicios-section-title {
+    font-size: 1.9rem;
+  }
+}

@@ -1,0 +1,145 @@
+/* ===============================
+   SECCIÓN GENERAL Y DECORACIONES
+   =============================== */
+.cta-section {
+  padding: 7rem 2rem; /* Más padding vertical */
+  color: var(--color-white);
+  text-align: center;
+  position: relative; /* Necesario para los elementos decorativos */
+  overflow: hidden; /* Oculta las partes de las formas que se salgan */
+}
+
+/* Formas decorativas para un fondo más rico */
+.cta-shape {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+}
+.cta-shape-one {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -100px;
+}
+.cta-shape-two {
+  width: 250px;
+  height: 250px;
+  bottom: -80px;
+  right: -80px;
+}
+
+/* El contenido debe estar por encima de las formas */
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ===============================
+   ANIMACIONES DE ENTRADA
+   =============================== */
+
+/* Estado inicial de los elementos (ocultos) */
+.cta-title,
+.cta-text,
+.cta-button {
+  opacity: 0;
+  transform: translateY(30px);
+  /* Usaremos la misma animación que en el Hero para consistencia */
+  animation: FadeInUp 1s forwards ease-out;
+}
+
+/* Retrasos para que aparezcan en secuencia (staggered) */
+.cta-title {
+  animation-delay: 0.2s;
+}
+.cta-text {
+  animation-delay: 0.4s;
+}
+.cta-button {
+  animation-delay: 0.6s;
+}
+
+/* Keyframe (si no lo tienes ya en un archivo global, puedes añadirlo aquí) */
+@keyframes FadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   ESTILOS DE TEXTO Y BOTÓN
+   =============================== */
+.cta-title {
+  font-size: 2.8rem;
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.cta-text {
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+}
+
+.cta-button {
+  background-color: var(--color-accent-cyan);
+  color: var(--color-primary-dark-blue);
+  padding: 1.2rem 3rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  
+  /* Animación sutil para llamar la atención */
+  animation: FadeInUp 1s forwards ease-out, pulse 2.5s infinite 2s;
+  animation-delay: 0.6s; /* El delay de FadeInUp */
+}
+
+.cta-button:hover {
+  background-color: var(--color-accent-yellow);
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(234, 190, 62, 0.4);
+}
+
+/* Keyframe para la pulsación del botón */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 5rem 1.5rem;
+  }
+  .cta-title {
+    font-size: 2.2rem;
+  }
+  .cta-text {
+    font-size: 1rem;
+  }
+  .cta-button {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+  }
+}

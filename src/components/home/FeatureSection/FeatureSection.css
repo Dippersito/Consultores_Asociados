@@ -1,0 +1,114 @@
+/* ===============================
+   SECCIÓN GENERAL
+   =============================== */
+.feature-section {
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===============================
+   CUADRÍCULA RESPONSIVE
+   =============================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Dos columnas iguales */
+  align-items: center;
+  gap: 4rem; /* Espacio entre la imagen y el texto */
+}
+
+/* ===============================
+   CONTENEDOR DE LA IMAGEN
+   =============================== */
+.feature-image-container {
+  position: relative;
+  /* Efecto de "resplandor" sutil con el color de acento */
+  box-shadow: 0 0 60px -20px var(--color-accent-cyan);
+}
+
+.feature-image {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+}
+
+/* ===============================
+   CONTENIDO DE TEXTO
+   =============================== */
+.feature-content {
+  color: var(--color-white);
+}
+
+.feature-title {
+  font-family: var(--font-headings);
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.feature-description {
+  font-size: 1.1rem;
+  color: var(--color-neutral-gray);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+/* ===============================
+   BOTÓN PERSONALIZADO
+   =============================== */
+.feature-button {
+  display: inline-block;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 50px; /* Como lo pediste */
+  text-decoration: none;
+  transition: all 0.3s ease;
+  
+  /* Colores del botón como en el Hero */
+  background-color: var(--color-accent-cyan);
+  color: var(--color-primary-dark-blue);
+}
+
+.feature-button:hover {
+  background-color: var(--color-accent-yellow);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(234, 190, 62, 0.3);
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+/* ===== LAPTOPS Y TABLETS ===== */
+@media (max-width: 992px) {
+  .feature-grid {
+    grid-template-columns: 1fr; /* Cambia a una sola columna */
+    gap: 3rem;
+  }
+  .feature-image-container {
+    /* En tablets, la imagen puede ir primero */
+    order: 1;
+  }
+  .feature-content {
+    order: 2;
+    text-align: center; /* Centramos el texto cuando está en una columna */
+  }
+  .feature-button {
+    align-self: center; /* Centramos el botón */
+  }
+}
+
+/* ===== MÓVILES ===== */
+@media (max-width: 768px) {
+  .feature-section {
+    padding: 4rem 0;
+  }
+  .feature-title {
+    font-size: 2.2rem;
+  }
+  .feature-description {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,114 @@
+.contact-section {
+  padding: 6rem 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr; /* Columna de info más pequeña */
+  gap: 4rem;
+}
+
+/* Columna de Información */
+.contact-info {
+  color: var(--color-white);
+}
+.contact-info-title {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+.contact-info-text {
+  color: var(--color-neutral-gray);
+  margin-bottom: 2.5rem;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.info-icon {
+  color: var(--color-accent-cyan);
+  font-size: 1.5rem;
+}
+
+/* Formulario */
+.contact-form {
+  background-color: rgba(23, 27, 62, 0.6);
+  padding: 3rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.form-group {
+  margin-bottom: 1.5rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-neutral-gray);
+  font-weight: 600;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--color-primary-dark-blue);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--color-white);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-cyan);
+}
+.status-message {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--color-accent-yellow);
+}
+
+/* Grupo de botones */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap; /* Para que se apilen en móvil */
+}
+.submit-button {
+  flex-grow: 1; /* Para que ocupen el mismo espacio */
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.submit-button.email {
+  background-color: var(--color-accent-cyan);
+  color: var(--color-primary-dark-blue);
+}
+.submit-button.email:hover {
+  background-color: var(--color-accent-yellow);
+}
+.submit-button.whatsapp {
+  background-color: #25D366; /* Color de WhatsApp */
+  color: white;
+}
+.submit-button.whatsapp:hover {
+  background-color: #128C7E;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,79 @@
+/* --- Importación de Fuentes Profesionales desde Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Lato:wght@400;700&display=swap');
+
+/* --- Variables de Color OFICIALES (basadas en la imagen) --- */
+:root {
+  --color-primary-dark-blue: #171B3E; /* R 23 G 27 B 62 */
+  --color-accent-cyan: #0DCAF2;       /* R 13 G 202 B 242 */
+  --color-accent-yellow: #EABE3E;     /* R 234 G 190 B 62 */
+  --color-neutral-gray: #B3B3B3;      /* R 128 G 128 B 128 */
+  --color-background-base: #0D0F1C;   /* Fondo base oscuro */
+  --color-background-main: rgba(23, 27, 62, 0.8);
+
+  --color-white: #ffffff;
+  --color-light-background: #f4f6f9; /* Gris muy claro para fondos */
+
+  --color-text-primary: var(--color-primary-dark-blue);
+  --color-text-secondary: var(--color-neutral-gray);
+  --color-text-on-dark: var(--color-white);
+
+  /* --- Variables de Tipografía --- */
+  --font-headings: 'Montserrat', sans-serif;
+  --font-body: 'Lato', sans-serif;
+
+  /* --- Otras Variables de UI --- */
+  --header-height: 80px;
+}
+
+/* --- Reseteo y Estilos Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background-base);
+  color: var(--color-text-on-dark);
+  line-height: 1.6;
+}
+
+.background-wrapper {
+  background-color: var(--color-background-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-white);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+a:active {
+  transform: scale(0.97);
+}
+
+/* --- Clase Contenedor Reutilizable --- */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Evita que el footer suba --- */
+.main-content {
+  min-height: calc(100vh - var(--header-height) - 150px);
+}

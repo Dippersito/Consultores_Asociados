@@ -1,0 +1,111 @@
+.about-hero-section {
+  position: relative;
+  height: 100vh; /* Ocupa el 100% del viewport */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-white);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.about-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(23, 27, 62, 0.7);
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.5rem;
+  /* El contenedor ahora es visible por defecto */
+}
+
+/* Estado inicial (oculto) de los elementos a animar */
+.about-hero-title,
+.about-hero-subtitle,
+.about-hero-button {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Activamos la animación en los hijos cuando el contenedor es visible */
+.about-hero-content.visible .about-hero-title,
+.about-hero-content.visible .about-hero-subtitle,
+.about-hero-content.visible .about-hero-button {
+  animation: FadeInUp 1s forwards ease-out;
+}
+
+/* Retrasos para que aparezcan en secuencia */
+.about-hero-content.visible .about-hero-title {
+  animation-delay: 0.2s;
+}
+.about-hero-content.visible .about-hero-subtitle {
+  animation-delay: 0.4s;
+}
+.about-hero-content.visible .about-hero-button {
+  animation-delay: 0.6s;
+}
+
+.about-hero-title {
+  font-family: var(--font-headings);
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.about-hero-subtitle {
+  font-size: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-hero-button {
+  display: inline-block;
+  margin-top: 2rem;
+  font-weight: 700;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  background-color: var(--color-accent-cyan);
+  color: var(--color-primary-dark-blue);
+  box-shadow: 0 5px 20px rgba(13, 202, 242, 0.3); /* Resplandor del color del botón */
+
+}
+
+.about-hero-button:hover {
+  background-color: var(--color-accent-yellow);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(234, 190, 62, 0.3);
+}
+
+@keyframes FadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 992px) {
+  .about-hero-section { height: 70vh; }
+  .about-hero-title { font-size: 3rem; }
+  .about-hero-subtitle { font-size: 1.3rem; }
+}
+
+@media (max-width: 768px) {
+  .about-hero-section { height: 80vh; }
+  .about-hero-title { font-size: 2.5rem; }
+  .about-hero-subtitle { font-size: 1.1rem; }
+}
