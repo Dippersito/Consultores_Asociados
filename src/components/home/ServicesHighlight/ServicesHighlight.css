@@ -4,6 +4,7 @@
 .services-highlight {
   padding: 6rem 0;
   position: relative;
+  scroll-margin-top: var(--header-height); 
 }
 
 .section-title {

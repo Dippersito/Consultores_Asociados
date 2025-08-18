@@ -180,7 +180,7 @@
 /* PARALLAX CONDICIONAL - Solo en landscape */
 @media (min-width: 769px) and (max-width: 1024px) {
   .about-hero-section {
-    height: 85vh;
+    height: 92vh;
     background-attachment: scroll; /* Por defecto sin parallax */
   }
 

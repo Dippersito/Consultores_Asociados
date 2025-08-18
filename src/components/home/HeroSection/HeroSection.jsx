@@ -11,7 +11,7 @@ const HeroSection = () => {
         {line.split('').map((char, charIndex) => (
           <span 
             key={charIndex} 
-            style={{ animationDelay: `${(lineIndex * line.length + charIndex) * 0.05}s` }}
+            style={{ animationDelay: `${(lineIndex * line.length + charIndex) * 0.03}s` }}
           >
             {char === ' ' ? '\u00A0' : char}
           </span>

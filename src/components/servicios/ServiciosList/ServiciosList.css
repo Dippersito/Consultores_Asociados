@@ -131,110 +131,456 @@
   transform: scale(1);
 }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
+/* === RESPONSIVE BREAKPOINTS === */
+
+/* Móviles pequeños (hasta 480px) */
+/* CAMBIO RADICAL: Cards uniformes sin sticky scroll */
+@media (max-width: 480px) {
+  .servicios-list-section {
+    padding: 3rem 0;
+    background-attachment: scroll; /* Sin parallax */
+    background-position: center center;
+  }
+
+  .servicios-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .servicios-section-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .servicios-section-subtitle {
+    font-size: 0.9rem;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
   .servicios-list-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 1.5rem;
   }
-  
-  .servicios-sticky-column {
-    order: -1;
-  }
-  
-  .servicios-image-container {
-    position: relative;
-    top: 0;
-    height: 50vh;
-    margin-bottom: 2rem;
-  }
-  
-  .service-item {
-    min-height: auto;
-    padding: 2rem;
-  }
-  
-  .servicios-section-header {
-    margin-bottom: 2rem;
-  }
-}
 
-@media (max-width: 768px) {
-  .servicios-list-section {
-    padding: 4rem 0;
-    background-attachment: scroll;
-  }
-  
-  .servicios-list-grid {
-    gap: 0;
-  }
-  
   .servicios-sticky-column {
-    display: none;
+    display: none; /* Ocultamos la imagen en móviles pequeños */
   }
-  
+
   .servicios-text-column {
-    gap: 0;
+    gap: 1.2rem;
   }
-  
+
+  /* CARDS UNIFORMES - ALTURA FIJA */
   .service-item {
-    min-height: auto;
-    padding: 3rem 1.5rem;
-    margin-bottom: 1rem;
+    min-height: 200px; /* Altura fija para uniformidad */
+    max-height: 200px; /* Evita que crezcan demasiado */
+    padding: 1.5rem;
+    margin-bottom: 0;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Alineación superior */
   }
-  
+
+  .service-item.active {
+    background: rgba(255, 212, 59, 0.12);
+    border-color: rgba(255, 212, 59, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .service-item-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .service-item-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Máximo 2 líneas */
+    -webkit-box-orient: vertical;
+  }
+
+  .service-item-description {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Máximo 3 líneas */
+    -webkit-box-orient: vertical;
+  }
+
+  .servicios-background-overlay {
+    background-color: rgba(23, 27, 62, 0.88); /* Overlay más fuerte */
+  }
+}
+
+/* Móviles grandes y tablets pequeñas (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .servicios-list-section {
+    padding: 4rem 0;
+    background-attachment: scroll; /* Sin parallax */
+  }
+
+  .servicios-section-header {
+    margin-bottom: 3rem;
+  }
+
+  .servicios-section-title {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .servicios-section-subtitle {
+    font-size: 1rem;
+    max-width: 85%;
+    margin: 0 auto;
+  }
+
+  .servicios-list-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .servicios-sticky-column {
+    order: -1;
+    margin-bottom: 1rem;
+  }
+
+  .servicios-image-container {
+    position: relative;
+    top: 0;
+    height: 40vh;
+    border-radius: 16px;
+  }
+
+  .servicios-text-column {
+    gap: 1.5rem;
+  }
+
+  /* CARDS UNIFORMES - ALTURA MEDIA */
+  .service-item {
+    min-height: 240px; /* Altura fija uniforme */
+    max-height: 240px;
+    padding: 2rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
   .service-item.active {
     background: rgba(255, 212, 59, 0.1);
     border-color: rgba(255, 212, 59, 0.4);
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
-  
+
+  .service-item-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .service-item-title {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     margin-bottom: 1rem;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
-  
+
   .service-item-description {
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
   }
-  
-  .servicios-section-title {
-    font-size: 2.2rem;
-  }
-  
-  .servicios-section-subtitle {
-    font-size: 1rem;
-  }
-  
-  .servicios-section-header {
-    margin-bottom: 3rem;
+
+  .servicios-background-overlay {
+    background-color: rgba(23, 27, 62, 0.86);
   }
 }
 
-@media (max-width: 480px) {
+/* Tablets grandes (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
   .servicios-list-section {
-    padding: 3rem 0;
+    padding: 5rem 0;
+    background-attachment: scroll; /* Sin parallax por rendimiento */
+  }
+
+  .servicios-section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .servicios-section-title {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .servicios-section-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .servicios-list-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .servicios-sticky-column {
+    order: -1;
+  }
+
+  .servicios-image-container {
+    position: relative;
+    top: 0;
+    height: 50vh;
+    margin-bottom: 2rem;
+    border-radius: 18px;
+  }
+
+  .servicios-text-column {
+    gap: 1.8rem;
+  }
+
+  /* CARDS UNIFORMES - ALTURA TABLET */
+  .service-item {
+    min-height: 280px; /* Altura fija para tablets */
+    max-height: 280px;
+    padding: 2.2rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .service-item.active {
+    background: rgba(255, 212, 59, 0.08);
+    border-color: rgba(255, 212, 59, 0.3);
+    transform: translateY(-8px);
+  }
+
+  .service-item-title {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.25;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .service-item-description {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+  }
+}
+
+/* Laptops (1025px - 1440px) */
+/* VOLVEMOS AL LAYOUT ORIGINAL CON STICKY */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .servicios-list-section {
+    padding: 5.5rem 0;
+    background-attachment: fixed; /* Parallax activado */
+  }
+
+  .servicios-section-header {
+    margin-bottom: 3.8rem;
+  }
+
+  .servicios-section-title {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .servicios-section-subtitle {
+    font-size: 1.08rem;
+  }
+
+  .servicios-list-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+
+  .servicios-text-column {
+    gap: 1.8rem;
+  }
+
+  .service-item {
+    min-height: 65vh; /* Altura ajustada para laptops */
+    padding: 2rem;
+    border-radius: 14px;
+  }
+
+  .service-item-title {
+    font-size: 2.3rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .service-item-description {
+    font-size: 1.15rem;
+    line-height: 1.68;
+  }
+
+  .servicios-image-container {
+    top: 100px;
+    height: 70vh;
+    border-radius: 18px;
+  }
+}
+
+/* Monitores grandes (1441px - 1920px) */
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .servicios-list-section {
+    padding: 6rem 0;
+    background-attachment: fixed; /* Parallax completo */
+  }
+
+  .servicios-section-header {
+    margin-bottom: 4rem;
+  }
+
+  .servicios-section-title {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .servicios-section-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .servicios-list-grid {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+  }
+
+  .servicios-text-column {
+    gap: 2rem;
+  }
+
+  .service-item {
+    min-height: 70vh; /* Altura original */
+    padding: 2rem;
+  }
+
+  .service-item-title {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-item-description {
+    font-size: 1.2rem;
+    line-height: 1.7;
+  }
+
+  .servicios-image-container {
+    top: 120px;
+    height: 75vh;
+    border-radius: 20px;
+  }
+}
+
+/* Monitores ultra anchos (más de 1920px) */
+@media (min-width: 1921px) {
+  .servicios-list-section {
+    padding: 7rem 0;
+    background-attachment: fixed;
+  }
+
+  .servicios-section-header {
+    margin-bottom: 4.5rem;
+  }
+
+  .servicios-section-title {
+    font-size: 3.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .servicios-section-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .servicios-list-grid {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 6rem;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .servicios-text-column {
+    gap: 2.5rem;
+  }
+
+  .service-item {
+    min-height: 75vh;
+    padding: 2.5rem;
+  }
+
+  .service-item-title {
+    font-size: 2.8rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .service-item-description {
+    font-size: 1.3rem;
+    line-height: 1.75;
+  }
+
+  .servicios-image-container {
+    top: 140px;
+    height: 80vh;
+    border-radius: 24px;
+  }
+}
+
+/* === AJUSTES ESPECIALES === */
+
+/* Desactivar parallax en dispositivos iOS */
+@supports (-webkit-touch-callout: none) {
+  .servicios-list-section {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Para usuarios con preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .servicios-list-section {
+    background-attachment: scroll !important;
+    transition: none !important;
+  }
+  
+  .service-image {
+    transition: none !important;
   }
   
   .service-item {
-    padding: 2rem 1rem;
+    transition: none !important;
   }
-  
-  .service-item-title {
-    font-size: 1.6rem;
-  }
-  
-  .service-item-description {
-    font-size: 0.95rem;
-  }
-  
-  .servicios-section-title {
-    font-size: 1.9rem;
+}
+
+/* Optimización para conexiones lentas */
+@media (prefers-reduced-data: reduce) {
+  .servicios-list-section {
+    background-attachment: scroll !important;
   }
 }
