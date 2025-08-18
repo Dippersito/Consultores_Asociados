@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import './HeroSection.css';
 
 const HeroSection = () => {
-  const title = "Tu Mejor Aliado en\nGestión Empresarial";
+  const title = "Tu Mejor Aliado en\n Gestión Empresarial";
 
   // Dividimos el título en spans respetando saltos de línea
   const animatedTitle = useMemo(() => {

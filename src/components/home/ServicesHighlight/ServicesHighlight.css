@@ -30,32 +30,27 @@
    =============================== */
 .services-grid {
   display: grid;
-  /* Crea una cuadrícula que se adapta automáticamente:
-     - 1 columna en móviles pequeños
-     - 2 columnas en tablets
-     - 3 columnas en desktops
-  */
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem; /* Espacio entre las tarjetas */
+  gap: 2.5rem;
 }
 
 /* ===============================
    DISEÑO DE LA TARJETA
    =============================== */
 .service-card {
-  background-color: rgba(23, 27, 62, 0.6); /* Fondo azul semitransparente */
+  background-color: rgba(23, 27, 62, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 2.5rem;
   display: flex;
   flex-direction: column;
-  text-align: left; /* Alineación a la izquierda como en la imagen */
+  text-align: left;
   transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .service-card:hover {
   background-color: rgba(23, 27, 62, 0.9);
-  border-color: rgba(13, 202, 242, 0.5); /* Borde cian al hacer hover */
+  border-color: rgba(13, 202, 242, 0.5);
   transform: translateY(-10px);
 }
 
@@ -79,20 +74,18 @@
   color: var(--color-neutral-gray);
   font-size: 1rem;
   line-height: 1.6;
-  flex-grow: 1; /* Empuja el botón hacia abajo */
+  flex-grow: 1;
   margin-bottom: 2rem;
 }
 
 .service-card-link {
   display: inline-block;
-  align-self: flex-start; /* Alinea el botón a la izquierda */
+  align-self: flex-start;
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
-  
-  /* Colores del botón como pediste */
   background-color: var(--color-accent-cyan);
   color: var(--color-primary-dark-blue);
 }
@@ -102,18 +95,289 @@
   transform: scale(1.05);
 }
 
+/* === RESPONSIVE BREAKPOINTS === */
 
-/* ===============================
-   AJUSTES RESPONSIVE FINALES
-   =============================== */
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 2.2rem;
+/* Móviles pequeños (hasta 480px) */
+@media (max-width: 480px) {
+  .services-highlight {
+    padding: 3rem 0;
   }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-intro {
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+    max-width: 90%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .service-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card-description {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card-link {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    align-self: center;
+  }
+}
+
+/* Móviles grandes y tablets pequeñas (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .services-highlight {
+    padding: 4rem 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
   .section-intro {
     font-size: 1rem;
+    margin-bottom: 3rem;
+    max-width: 80%;
   }
+
   .services-grid {
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .service-card {
+    padding: 2rem;
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card-description {
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .service-card-link {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablets grandes (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .services-highlight {
+    padding: 5rem 0;
+  }
+
+  .section-title {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    margin-bottom: 3.5rem;
+    max-width: 600px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .service-card {
+    padding: 2.2rem;
+  }
+
+  .service-icon {
+    font-size: 1.9rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .service-card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .service-card-description {
+    font-size: 0.98rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .service-card-link {
+    padding: 0.72rem 1.45rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Laptops (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .services-highlight {
+    padding: 5.5rem 0;
+  }
+
+  .section-title {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1.08rem;
+    margin-bottom: 3.8rem;
+    max-width: 520px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.3rem;
+  }
+
+  .service-card {
+    padding: 2.3rem;
+  }
+
+  .service-icon {
+    font-size: 1.95rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .service-card-title {
+    font-size: 1.45rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .service-card-description {
+    font-size: 0.99rem;
+    margin-bottom: 1.9rem;
+  }
+
+  .service-card-link {
+    padding: 0.74rem 1.48rem;
+    font-size: 0.98rem;
+  }
+}
+
+/* Monitores grandes (1441px - 1920px) */
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .services-highlight {
+    padding: 6rem 0;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+    max-width: 500px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .service-card {
+    padding: 2.5rem;
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-card-description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .service-card-link {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Monitores ultra anchos (más de 1920px) */
+@media (min-width: 1921px) {
+  .services-highlight {
+    padding: 7rem 0;
+  }
+
+  .section-title {
+    font-size: 3.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-intro {
+    font-size: 1.2rem;
+    margin-bottom: 4.5rem;
+    max-width: 600px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+  }
+
+  .service-card {
+    padding: 3rem;
+  }
+
+  .service-icon {
+    font-size: 2.3rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .service-card-title {
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card-description {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .service-card-link {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.05rem;
   }
 }
